@@ -1,5 +1,5 @@
 注意点
-- onlinepsychoexp[at]gmail.comのgithub垢でファイルを編集しないこと。個人のgithub垢でファイルを編集すること
+- 競合を避けるため、onlinepsychoexp[at]gmail.comのgithub垢でファイルを編集しない方が良いらしい。可能なら個人のgithub垢でファイルを編集すること
 
 やることリスト
 
