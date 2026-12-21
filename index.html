@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI画像判定実験</title>
+
+  <!-- jsPsych -->
+  <script src="https://unpkg.com/jspsych@8.2.1"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
+  <!-- <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.1.0"></script> -->
+  <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.2.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-survey-text@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/extension-pipe@0.2.0"></script>
+  <link href="https://unpkg.com/jspsych@8.2.1/css/jspsych.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: sans-serif;
+    }
+
+    .jspsych-content {
+      max-width: 900px;
+    }
+
+    .jspsych-btn {
+      margin: 10px;
+      padding: 12px 30px;
+      font-size: 18px;
+    }
+
+    .stimulus-image {
+      max-height: 500px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+<script>
+const participantId = "P_" +
+  Math.random().toString(36).substring(2, 8);
+
+// jsPsychの初期化とDataPipeの設定
+const jsPsych = initJsPsych({
+  extensions: [
+    {
+      type: jsPsychExtensionPipe,
+      params: {
+        experiment_id: "Mo688NdjPvGP",
+        filename: () => `${participantId}.csv`
+      }
+    }
+  ]
+});
+
+// 参加者IDを全データに追加
+jsPsych.data.addProperties({
+  participant_id: participantId
+});
+
+const timeline = [];
+
+// 実験の説明
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `
+    <h1>AI画像判定実験</h1>
+    <p>表示される画像がAI生成か、人間による制作かを判断してください。</p>
+  `,
+  choices: ["実験開始"]
+});
+
+// 画像リスト
+const images = [
+  "images/image001.jpg",
+  "images/image002.jpg",
+  "images/image003.jpg"
+];
+
+// 画像の順番をランダムにする
+const shuffledImages = jsPsych.randomization.shuffle(images);
+
+// 画像判定
+shuffledImages.forEach((image) => {
+  timeline.push({
+    type: jsPsychImageButtonResponse,
+    stimulus: image,
+    prompt: "<p>この画像はAIによって生成されたと思いますか？</p>",
+    choices: ["AI生成", "人間が制作"],
+    stimulus_height: 500,
+    stimulus_width: 700,
+    maintain_aspect_ratio: true,
+    enable_button_after: 500  // ボタンを有効にするまでの時間（ミリ秒）
+  });
+});
+
+jsPsych.run(timeline);
+</script>
+</body>
+</html>
