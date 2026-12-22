@@ -19,37 +19,50 @@
     body {
       background: #f5f5f5;
       font-family: sans-serif;
+      margin: 0;
+      overflow-x: hidden;
     }
 
     .jspsych-content {
+      width: 100%;
       max-width: 900px;
+      box-sizing: border-box;
+      padding: 10px;
     }
 
     .jspsych-btn {
-      margin: 10px;
-      padding: 12px 30px;
-      font-size: 18px;
+      margin: 8px;
+      padding: 12px 20px;
+      font-size: 16px;
     }
 
-    .stimulus-image {
-      max-height: 500px;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .jspsych-content img {
-      max-width: 100%;
-      max-height: 65vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-
+    /* 画像をスマホ画面内に収める */
     .jspsych-image-button-response-stimulus {
+      display: block;
+      width: auto !important;
       max-width: 100% !important;
-      max-height: 65vh !important;
+      max-height: 55dvh !important;
       height: auto !important;
       object-fit: contain;
+      margin: 0 auto;
+    }
+
+    /* スマホ向け */
+    @media screen and (max-width: 600px) {
+      .jspsych-content {
+        padding: 8px;
+      }
+
+      .jspsych-image-button-response-stimulus {
+        max-width: 100% !important;
+        max-height: 50dvh !important;
+      }
+
+      .jspsych-btn {
+        padding: 12px 16px;
+        font-size: 16px;
+        margin: 5px;
+      }
     }
   </style>
 </head>
@@ -106,12 +119,14 @@ shuffledImages.forEach((image) => {
     stimulus: image,
     prompt: "<p>この画像はAIによって生成されたと思いますか？</p>",
     choices: ["AI生成", "人間が制作"],
-    stimulus_height: 500,
-    stimulus_width: 700,
+
+    // 画像サイズはCSSで自動調整
     maintain_aspect_ratio: true,
-    enable_button_after: 500  // ボタンを有効にするまでの時間（ミリ秒）
+
+    enable_button_after: 500
   });
 });
+
 
 jsPsych.run(timeline);
 </script>
