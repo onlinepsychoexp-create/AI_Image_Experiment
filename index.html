@@ -21,8 +21,14 @@
       font-family: sans-serif;
     }
 
-    .jspsych-content {
+    /* .jspsych-content {
       max-width: 900px;
+    } */
+     .jspsych-content {
+      max-width: 900px;
+      width: calc(100% - 30px);
+      box-sizing: border-box;
+      margin: 0 auto;
     }
 
     .jspsych-btn {
@@ -46,11 +52,13 @@
     }
 
     .jspsych-image-button-response-stimulus {
-      max-width: calc(100vw - 40px) !important;
+      display: block;
+      max-width: 100% !important;
       max-height: 65vh !important;
       width: auto !important;
       height: auto !important;
       object-fit: contain;
+      margin: 0 auto;
     }
   </style>
 </head>
