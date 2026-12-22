@@ -46,10 +46,9 @@
     }
 
     .jspsych-image-button-response-stimulus {
-      max-width: 100%;
-      max-height: 65vh;
-      width: auto;
-      height: auto;
+      max-width: 100% !important;
+      max-height: 65vh !important;
+      height: auto !important;
       object-fit: contain;
     }
   </style>
@@ -107,8 +106,8 @@ shuffledImages.forEach((image) => {
     stimulus: image,
     prompt: "<p>この画像はAIによって生成されたと思いますか？</p>",
     choices: ["AI生成", "人間が制作"],
-    // stimulus_height: 500,
-    // stimulus_width: 700,
+    stimulus_height: 500,
+    stimulus_width: 700,
     maintain_aspect_ratio: true,
     enable_button_after: 500  // ボタンを有効にするまでの時間（ミリ秒）
   });
