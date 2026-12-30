@@ -12,6 +12,7 @@
   <!-- <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.1.0"></script> -->
   <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.2.0"></script>
   <script src="https://unpkg.com/@jspsych/plugin-survey-text@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-survey-html-form@2.1.0"></script>
   <script src="https://unpkg.com/@jspsych/extension-pipe@0.2.0"></script>
   <link href="https://unpkg.com/jspsych@8.2.1/css/jspsych.css" rel="stylesheet">
 
@@ -67,6 +68,7 @@ const jsPsych = initJsPsych({
       params: {
         experiment_id: "Mo688NdjPvGP",
         filename: () => `${participantId}.csv`,
+        data_string: () => "\uFEFF" + jsPsych.data.get().csv(),
 
         wait_message: "<p>データを保存しています。保存が完了するまでページを閉じないでください。</p>",
 
@@ -83,6 +85,40 @@ jsPsych.data.addProperties({
 
 const timeline = [];
 
+// 名前、性別、年齢
+timeline.push({
+  type: jsPsychSurveyHtmlForm,
+
+  preamble: "<h2>参加者情報の入力</h2>",
+
+  html: `
+    <p>名前</p>
+    <input type="text" name="name" required>
+
+    <p>性別</p>
+    <select name="gender" required>
+      <option value="">選択してください</option>
+      <option value="男性">男性</option>
+      <option value="女性">女性</option>
+      <option value="その他">その他</option>
+      <option value="回答しない">回答しない</option>
+    </select>
+
+    <p>年齢</p>
+    <input type="number" name="age" min="0" max="120" required>
+  `,
+
+  button_label: "次へ",
+
+  on_finish: function(data) {
+    jsPsych.data.addProperties({
+      name: data.response.name,
+      gender: data.response.gender,
+      age: data.response.age
+    });
+  }
+});
+
 // 実験の説明
 timeline.push({
   type: jsPsychHtmlButtonResponse,
@@ -97,7 +133,9 @@ timeline.push({
 const images = [
   "images/image001.jpg",
   "images/image002.jpg",
-  "images/image003.jpg"
+  "images/image003.jpg",
+  "images/アフリカヒョウ_実写.jpg",
+  "images/afrika_zou.jpeg"
 ];
 
 // 画像の順番をランダムにする
