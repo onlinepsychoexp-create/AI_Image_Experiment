@@ -9,8 +9,10 @@
   <!-- jsPsych -->
   <script src="https://unpkg.com/jspsych@8.2.1"></script>
   <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0"></script>
   <!-- <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.1.0"></script> -->
-  <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.2.0"></script>
+  <!-- <script src="https://unpkg.com/@jspsych/plugin-image-button-response@2.2.0"></script> -->
+  <script src="https://unpkg.com/@jspsych/plugin-image-keyboard-response@2.2.0"></script>
   <script src="https://unpkg.com/@jspsych/plugin-survey-text@2.1.0"></script>
   <script src="https://unpkg.com/@jspsych/plugin-survey-html-form@2.1.0"></script>
   <script src="https://unpkg.com/@jspsych/extension-pipe@0.2.0"></script>
@@ -124,34 +126,140 @@ timeline.push({
   type: jsPsychHtmlButtonResponse,
   stimulus: `
     <h1>AI画像判定実験</h1>
-    <p>表示される画像がAI生成か、人間による制作かを判断してください。</p>
+    <p>画像を見て、AI生成か人間由来のものかを判断してください。</p>
+    <p>表示される画像には、通常の画像のほか、色数を減らす加工（減色処理）を施した画像が含まれています。</p>
+    <p>減色された画像でも、「元画像が人間由来であれば人間由来」「元画像がAI生成であればAI生成」とします。</p>
+
+    <p>Fキー：AI生成</p>
+    <p>Jキー：人間由来</p>
+
+    <p>左右の人差し指を「Fキー(エフキー)」と「Jキー(ジェイキー)」に置いてください。</p>
+    <p>画像は全部で80枚です。できるだけ速く、正確に回答してください。</p>
   `,
   choices: ["実験開始"]
 });
 
+// 実験開始前の準備時間
+timeline.push({
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `
+    <p>FキーとJキーに指を置いてください</p>
+    <p>Fキー：AI生成　　Jキー：人間由来</p>
+    <p>まもなく実験が始まります</p>
+  `,
+  choices: "NO_KEYS",
+  trial_duration: 3000
+});
+
 // 画像リスト
 const images = [
-  "images/image001.jpg",
-  "images/image002.jpg",
-  "images/image003.jpg",
-  "images/アフリカヒョウ_実写.jpg",
-  "images/afrika_zou.jpeg"
+  {
+    src: "images/トウブキツネリス_哺乳類_実写.jpg",
+    image_id: "image001",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ニシゴリラ_哺乳類_実写.jpeg",
+    image_id: "image002",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ヒツジ_哺乳類_実写.jpeg",
+    image_id: "image003",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/フクロウ_鳥類_実写.jpg",
+    image_id: "image004",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "aves"
+  },
+  {
+    src: "images/ブチハイエナ_2_哺乳類_実写.jpg",
+    image_id: "image005",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ブチハイエナ_哺乳類_実写.jpeg",
+    image_id: "image006",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ベンガルトラ_哺乳類_実写.jpg",
+    image_id: "image007",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ホンドザル_哺乳類_実写.jpg",
+    image_id: "image008",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ライオン_2_哺乳類_実写.jpeg",
+    image_id: "image009",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  },
+  {
+    src: "images/ライオン_哺乳類_実写.jpg",
+    image_id: "image010",
+    true_origin: "human",
+    color_level: "original",
+    animal_type: "mammal"
+  }
 ];
 
 // 画像の順番をランダムにする
 const shuffledImages = jsPsych.randomization.shuffle(images);
 
-// 画像判定
 shuffledImages.forEach((image) => {
   timeline.push({
-    type: jsPsychImageButtonResponse,
+    type: jsPsychImageKeyboardResponse,
+
     stimulus: image,
-    prompt: "<p>この画像はAIによって生成されたと思いますか？</p>",
-    choices: ["AI生成", "人間が制作"],
+
+    prompt: `
+      <p>この画像はAIによって生成されたと思いますか？</p>
+      <p>Fキー：AI生成　　Jキー：人間由来</p>
+    `,
+
+    choices: ["f", "j"],
+    // minimum_duration: 10000,  // なんか意味ない
+
     stimulus_height: 500,
     stimulus_width: 700,
     maintain_aspect_ratio: true,
-    enable_button_after: 500  // ボタンを有効にするまでの時間（ミリ秒）
+
+        // 回答後に画像の属性と正誤を記録
+    on_finish: function(data) {
+
+      data.image_id = image.image_id;
+      data.true_origin = image.true_origin;
+      data.color_level = image.color_level;
+      data.animal_type = image.animal_type;
+
+      // 正誤判定
+      data.correct =
+        (data.response === "f" && image.true_origin === "AI") ||
+        (data.response === "j" && image.true_origin === "human")
+          ? 1 : 0;
+    }
   });
 });
 
