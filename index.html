@@ -153,6 +153,29 @@ timeline.push({
 
 // 画像リスト
 const images = [
+  /*
+    {
+    src: "images/image001.jpg",
+    image_id: "image001",
+    true_origin: "AI",       // 要確認
+    color_level: "original", // 要確認
+    animal_type: "mammal"    // 要確認
+  },
+  {
+    src: "images/image002.jpg",
+    image_id: "image002",
+    true_origin: "human",    // 要確認
+    color_level: "16",       // 要確認
+    animal_type: "bird"      // 要確認
+  },
+  {
+    src: "images/image003.jpg",
+    image_id: "image003",
+    true_origin: "AI",       // 要確認
+    color_level: "64",       // 要確認
+    animal_type: "fish"      // 要確認
+  }
+  */
   {
     src: "images/トウブキツネリス_哺乳類_実写.jpg",
     image_id: "image001",
@@ -232,7 +255,7 @@ shuffledImages.forEach((image) => {
   timeline.push({
     type: jsPsychImageKeyboardResponse,
 
-    stimulus: image,
+    stimulus: image.src,
 
     prompt: `
       <p>この画像はAIによって生成されたと思いますか？</p>
